@@ -47,12 +47,13 @@ export default async function EditorialPage({ params }: Props) {
       <PageHeading title={page.title} />
 
       {banner && (
-        <div className="shell-grid mt-16 md:mt-20">
+        <div className="shell-grid mt-16 md:mt-20" data-reveal>
           <Media image={banner} ratio={3 / 2} sizes="100vw" />
         </div>
       )}
 
       <div
+data-reveal
         className="prose-ayu copy shell mx-auto mt-16 max-w-[58ch] md:mt-20"
         dangerouslySetInnerHTML={{ __html: page.bodyHtml }}
       />

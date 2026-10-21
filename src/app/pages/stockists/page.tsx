@@ -16,7 +16,7 @@ export default function StockistsPage() {
       {/* The rooms themselves, set plainly, the way an address should read. */}
       <ul className="shell-grid mt-16 grid gap-x-10 gap-y-12 md:mt-20 md:grid-cols-3">
         {stockists.map((stockist) => (
-          <li key={stockist.name}>
+          <li key={stockist.name} data-reveal>
             <h2 className="label">{stockist.name}</h2>
 
             <address className="copy mt-3 not-italic">
@@ -63,7 +63,7 @@ export default function StockistsPage() {
         ))}
       </ul>
 
-      <section className="shell-grid mt-28 md:mt-36">
+      <section className="shell-grid mt-28 md:mt-36" data-reveal>
         <h2 className="label label-wide">Partnerships</h2>
         <p className="copy mt-6 max-w-[62ch]">
           We welcome considered partnerships with people who care how clothes are made. If you keep

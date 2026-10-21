@@ -192,7 +192,7 @@ export const config: Config<{
         heading: "Commission a piece",
         body: "A request places nothing and commits you to nothing.",
         buttonLabel: "Begin a request",
-        buttonHref: "/request",
+        buttonHref: "/pages/made-to-order",
       },
       render: ({ heading, body, buttonLabel, buttonHref }) => (
         <section className="shell py-28 text-center md:py-40">

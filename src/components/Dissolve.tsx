@@ -121,7 +121,7 @@ export function Dissolve({
       style={{ "--panels": items.length } as React.CSSProperties}
     >
       <div className="dissolve-stage shell">
-        <nav className="dissolve-index" aria-label="On the house">
+        <nav className="dissolve-index hidden md:block" aria-label="On the house">
           <ol>
             {labels.map((label, i) => (
               <li key={label}>

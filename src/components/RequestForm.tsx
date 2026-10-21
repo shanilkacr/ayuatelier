@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
 import type { Product } from "@/lib/commerce/types";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -15,12 +14,17 @@ type Status = "idle" | "sending" | "sent" | "error";
  * handle, colourway and size, customer from name and email, note from the
  * message.
  */
-export function RequestForm({ products }: { products: Product[] }) {
-  // ?piece=<handle> arrives from a product page; read on the client so the
-  // route itself stays fully prerendered.
-  const requested = useSearchParams().get("piece");
+export function RequestForm({
+  products,
+  initialHandle,
+}: {
+  products: Product[];
+  initialHandle?: string;
+}) {
   const [handle, setHandle] = useState(
-    products.some((p) => p.handle === requested) ? (requested as string) : products[0]?.handle ?? "",
+    products.some((p) => p.handle === initialHandle)
+      ? (initialHandle as string)
+      : products[0]?.handle ?? "",
   );
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);

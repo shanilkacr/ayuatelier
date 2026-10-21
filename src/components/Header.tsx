@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { MobileMenu } from "./MobileMenu";
 
 /** Distance over which the landing wordmark settles to its normal size. */
 const SHRINK_OVER = 240;
@@ -45,6 +46,25 @@ export function Header() {
     return () => observer.disconnect();
   }, [mark]);
 
+  /* The live header height, published on every page so the mobile menu can
+     open exactly beneath the bar. */
+  useEffect(() => {
+    const element = headerRef.current;
+    if (!element) return;
+
+    const publish = () => {
+      document.documentElement.style.setProperty(
+        "--header-now",
+        `${Math.round(element.getBoundingClientRect().height)}px`,
+      );
+    };
+
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (!isLanding) return;
 
@@ -65,27 +85,43 @@ export function Header() {
     };
   }, [isLanding]);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
+  const wordmark = (
+    <Link
+      href="/"
+      aria-label="AYU — home"
+      className="wordmark"
+      style={{ "--wm": mark } as React.CSSProperties}
+    >
+      AYU
+    </Link>
+  );
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 bg-paper shadow-none">
-      {/* Wordmark, centred, exactly as the parent house does it. */}
-      <div className="flex flex-col items-center pt-7 pb-5">
-        <Link
-          href="/"
-          aria-label="AYU — home"
-          className="wordmark"
-          style={{ "--wm": mark } as React.CSSProperties}
+      {/* Phones: menu left, wordmark centred, cart right. */}
+      <div className="shell grid grid-cols-[1fr_auto_1fr] items-center py-5 md:hidden">
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="label justify-self-start"
         >
-          AYU
-        </Link>
+          {open ? "Close" : "Menu"}
+        </button>
 
-        <nav aria-label="Site" className="mt-5 hidden md:block">
+        {wordmark}
+
+        <Link href="/cart" className="label justify-self-end">
+          Basket
+        </Link>
+      </div>
+
+      {/* Desktop: wordmark centred over the nav, cart at its end. */}
+      <div className="hidden flex-col items-center pt-7 pb-5 md:flex">
+        {wordmark}
+
+        <nav aria-label="Site" className="mt-5">
           <ul className="flex items-center justify-center gap-10">
             {site.nav.map((item) => (
               <li key={item.href}>
@@ -94,37 +130,18 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/cart" className="label link-underline">
+                Basket
+              </Link>
+            </li>
           </ul>
         </nav>
-
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          className="label mt-5 md:hidden"
-        >
-          {open ? "Close" : "Menu"}
-        </button>
       </div>
 
       <div className="rule" />
 
-      {open && (
-        <div id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 bg-paper md:hidden">
-          <nav aria-label="Site" className="shell pt-12">
-            <ul className="flex flex-col gap-7">
-              {[...site.nav, ...site.footer.secondary].map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="label">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      )}
+      <MobileMenu open={open} onClose={() => setOpen(false)} />
     </header>
   );
 }

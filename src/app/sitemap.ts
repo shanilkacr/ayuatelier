@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/pages/house", 0.8),
     entry("/pages/made-to-order", 0.8),
     entry("/pages/stockists", 0.6),
-    entry("/request", 0.8),
+    entry("/cart", 0.3),
     ...collections.map((c) => entry(`/collections/${c.handle}`, 0.7)),
     ...products.map((p) => entry(`/products/${p.handle}`, 0.7)),
     ...pages.map((p) => entry(`/pages/${p.handle}`, 0.5)),

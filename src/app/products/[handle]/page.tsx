@@ -1,10 +1,10 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCommerce } from "@/lib/commerce";
 import { Media } from "@/components/Media";
 import { Accordion } from "@/components/Accordion";
 import { ProductCard } from "@/components/ProductCard";
+import { CommissionPanel } from "@/components/CommissionPanel";
 import { formatMoney } from "@/components/Price";
 import { site } from "@/content/site";
 
@@ -62,7 +62,7 @@ export default async function ProductPage({ params }: Props) {
 
       <div className="shell grid gap-10 md:grid-cols-2 md:gap-20">
         {/* Images stack and scroll; the detail column rides along beside them. */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4" data-reveal>
           {product.images.map((image, i) => (
             <Media
               key={i}
@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: Props) {
           ))}
         </div>
 
-        <div className="md:sticky md:top-[calc(var(--header-h)+32px)] md:h-fit">
+        <div className="md:sticky md:top-[calc(var(--header-h)+32px)] md:h-fit" data-reveal>
           <h1 className="label label-wide">{product.title}</h1>
           <p className="label label-mute mt-3">{product.subtitle}</p>
 
@@ -108,9 +108,7 @@ export default async function ProductPage({ params }: Props) {
             <p className="label mt-3">XS — XL, or made to your measurements</p>
           </div>
 
-          <Link href={`/request?piece=${product.handle}`} className="btn mt-12">
-            Request this piece
-          </Link>
+          <CommissionPanel product={product} products={all} />
           <p className="copy mt-5 max-w-[44ch]">
             Sending a request commits you to nothing — we write back within two working days with
             the cloth, the lead time and the price, and answer anything you would like to know.

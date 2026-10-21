@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getCommerce } from "@/lib/commerce";
 import { RequestForm } from "@/components/RequestForm";
@@ -47,7 +46,7 @@ export default async function MadeToOrderPage() {
       />
 
       {/* The process, open all the way down — no accordion to work through. */}
-      <section className="shell-grid mt-24 md:mt-32">
+      <section className="shell-grid mt-24 md:mt-32" data-reveal>
         <h2 className="label label-wide">How it works</h2>
 
         {/* Four steps read across, in the order they happen. */}
@@ -63,7 +62,7 @@ export default async function MadeToOrderPage() {
 
       </section>
 
-      <section className="shell-grid mt-24 grid gap-10 md:mt-32 md:grid-cols-2 md:gap-16">
+      <section className="shell-grid mt-24 grid gap-10 md:mt-32 md:grid-cols-2 md:gap-16" data-reveal>
         <Media
           image={editorialImage("request", "Begin a request")}
           ratio={0.8}
@@ -78,9 +77,7 @@ export default async function MadeToOrderPage() {
           </p>
 
           <div className="mt-12">
-            <Suspense fallback={<p className="label label-mute">Loading the form</p>}>
-              <RequestForm products={products} />
-            </Suspense>
+            <RequestForm products={products} />
           </div>
         </div>
       </section>

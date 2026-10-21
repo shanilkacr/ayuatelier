@@ -14,7 +14,7 @@ export function ProductCard({
   const hoverImage = product.images[1];
 
   return (
-    <article>
+    <article data-reveal>
       <Link href={`/products/${product.handle}`} className="group block">
         <div className="relative">
           {hoverImage && (

@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
 
         <SmoothScroll />
+        <RevealOnScroll />
         <Header />
         <main id="main">{children}</main>
         <Footer />

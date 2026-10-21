@@ -22,6 +22,7 @@ export function PageHero({
       {/* The gap under the title matches the page's own top padding, so the
           title sits in equal air. */}
       <div
+        data-reveal
         className="shell-grid mt-16 md:mt-20"
         style={{
           height: "calc(100svh - var(--header-h) - 12.5rem)",

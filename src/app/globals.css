@@ -289,3 +289,84 @@ textarea.field { text-transform: none; letter-spacing: 0; font-size: var(--t-bod
   .dissolve-panels { display: flex; gap: 5rem; }
   .dissolve-panel { grid-area: auto; opacity: 1; pointer-events: auto; }
 }
+
+/* Mobile menu: a full screen under the header bar, not quite a curtain. */
+.menu-panel {
+  position: fixed;
+  inset: var(--header-now, 69px) 0 0;
+  z-index: 40;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-panel.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (min-width: 768px) {
+  .menu-panel { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel { transition: none; }
+}
+
+/* Commission panel: comes in from the left, over a quiet scrim. */
+.panel-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(26, 26, 26, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+.panel-scrim.is-open { opacity: 1; pointer-events: auto; }
+
+.panel {
+  position: fixed;
+  inset-block: 0;
+  left: 0;
+  z-index: 61;
+  width: min(440px, 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 32px var(--gutter) 48px;
+  background: var(--paper);
+  border-right: 1px solid var(--rule);
+  transform: translateX(-100%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.panel.is-open { transform: none; }
+.panel:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .panel-scrim { transition: none; }
+}
+
+/* Entrance on scroll. Scoped to .reveal-ready so no script means no hiding. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
+}

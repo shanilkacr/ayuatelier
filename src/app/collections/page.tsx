@@ -18,7 +18,7 @@ export default async function CollectionsPage() {
       <PageHeading title="Collections" />
 
       <div className="shell-grid mt-16 grid grid-cols-2 gap-x-2 gap-y-14 md:mt-20 md:grid-cols-3">
-        <Link href="/collections/all" className="group">
+        <Link href="/collections/all" className="group" data-reveal>
           <Media
             image={editorialImage("collection-all", "Wardrobe")}
             ratio={2 / 3}
@@ -29,7 +29,12 @@ export default async function CollectionsPage() {
         </Link>
 
         {collections.map((collection) => (
-          <Link key={collection.handle} href={`/collections/${collection.handle}`} className="group">
+          <Link
+            key={collection.handle}
+            href={`/collections/${collection.handle}`}
+            className="group"
+            data-reveal
+          >
             <Media
               image={collection.image}
               ratio={2 / 3}

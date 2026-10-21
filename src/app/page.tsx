@@ -24,14 +24,14 @@ export default async function HomePage() {
 
       <BrandPoints />
 
-      <section className="py-8">
+      <section className="py-8" data-reveal>
         <SectionHeading title="Wardrobe" href="/collections/all" />
         <div className="mt-12">
           <ProductGrid products={featured} />
         </div>
       </section>
 
-      <section className="shell-grid py-24">
+      <section className="shell-grid py-24" data-reveal>
         <h2 className="label label-wide">Collections</h2>
         <ul className="mt-10 flex flex-col">
           {collections.map((collection) => (

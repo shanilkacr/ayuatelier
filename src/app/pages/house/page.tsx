@@ -41,6 +41,7 @@ export default function HousePage() {
         <section
           key={section.title}
           className="shell mt-16 grid gap-10 first:mt-16 md:mt-28 md:grid-cols-2 md:items-center md:gap-20 md:first:mt-20"
+          data-reveal
         >
           <div className={i % 2 === 1 ? "md:order-2" : ""}>
             <Media
@@ -62,7 +63,7 @@ export default function HousePage() {
       ))}
 
 
-      <section className="shell mt-24 text-center md:mt-32">
+      <section className="shell mt-24 text-center md:mt-32" data-reveal>
         <p className="copy mx-auto max-w-[44ch]">
           The least wasteful thing a label can do is not make what nobody asked for.
         </p>

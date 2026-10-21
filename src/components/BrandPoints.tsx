@@ -38,8 +38,12 @@ export function BrandPoints() {
         {POINTS.map((point) => (
           <article
             key={point.title}
-            className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-start md:gap-14"
+            className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-start md:gap-14"
           >
+            {/* On phones the title belongs to its own panel, not to a list of
+                three at the top. */}
+            <h3 className="label border-b border-rule pb-3 md:hidden">{point.title}</h3>
+
             <Media
               image={editorialImage(point.image, point.title)}
               ratio={0.75}
