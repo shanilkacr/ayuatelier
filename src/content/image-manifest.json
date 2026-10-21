@@ -1,0 +1,66 @@
+{
+  "source": "~/Downloads/AUY THE LABEL",
+  "note": "Filenames are the original lookbook frames. Re-run `npm run images` after changing this map.",
+  "products": {
+    "mihiri-wrap-blouse": [
+      "027.jpg",
+      "025.jpg",
+      "036.jpg",
+      "041.jpg"
+    ],
+    "madu-sarong-skirt": [
+      "033.jpg",
+      "010.jpg",
+      "043.jpg",
+      "028.jpg"
+    ],
+    "osu-linen-set": [
+      "032.jpg",
+      "004.jpg",
+      "029.jpg",
+      "005.jpg"
+    ],
+    "thala-bandeau": [
+      "030.jpg",
+      "012.jpg",
+      "026.jpg",
+      "016.jpg"
+    ],
+    "veli-column-skirt": [
+      "011.jpg",
+      "035.jpg",
+      "024.jpg",
+      "046.jpg"
+    ],
+    "pahana-tiered-dress": [
+      "014.jpg",
+      "03.jpg",
+      "039.jpg",
+      "042.jpg"
+    ],
+    "seru-dress": [
+      "002.jpg",
+      "020.jpg",
+      "023.jpg",
+      "045.jpg"
+    ]
+  },
+  "editorial": {
+    "hero-left": "001(1).jpg",
+    "hero-right": "008.jpg",
+    "brand-one": "source-images/instagram/ig-3.jpg",
+    "brand-two": "source-images/instagram/ig-4.jpg",
+    "brand-three": "source-images/instagram/ig-1.jpg",
+    "collection-dresses": "045.jpg",
+    "collection-separates": "033.jpg",
+    "collection-sets": "032.jpg",
+    "house": "003.jpg",
+    "made-to-order": "038.jpg",
+    "request": "021.jpg",
+    "collection-cotton": "015.jpg",
+    "collection-silk-linen": "005.jpg",
+    "house-two": "034.jpg",
+    "collection-all": "022.jpg",
+    "house-three": "029(1).jpg"
+  }
+}

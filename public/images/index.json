@@ -1,0 +1,414 @@
+{
+  "products": {
+    "mihiri-wrap-blouse": [
+      {
+        "base": "/images/products/mihiri-wrap-blouse-1",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/mihiri-wrap-blouse-2",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/mihiri-wrap-blouse-3",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/mihiri-wrap-blouse-4",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      }
+    ],
+    "madu-sarong-skirt": [
+      {
+        "base": "/images/products/madu-sarong-skirt-1",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/madu-sarong-skirt-2",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/madu-sarong-skirt-3",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/madu-sarong-skirt-4",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      }
+    ],
+    "osu-linen-set": [
+      {
+        "base": "/images/products/osu-linen-set-1",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/osu-linen-set-2",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/osu-linen-set-3",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/osu-linen-set-4",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      }
+    ],
+    "thala-bandeau": [
+      {
+        "base": "/images/products/thala-bandeau-1",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/thala-bandeau-2",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/thala-bandeau-3",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/thala-bandeau-4",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      }
+    ],
+    "veli-column-skirt": [
+      {
+        "base": "/images/products/veli-column-skirt-1",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/veli-column-skirt-2",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/veli-column-skirt-3",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/veli-column-skirt-4",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      }
+    ],
+    "pahana-tiered-dress": [
+      {
+        "base": "/images/products/pahana-tiered-dress-1",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/pahana-tiered-dress-2",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/pahana-tiered-dress-3",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/pahana-tiered-dress-4",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      }
+    ],
+    "seru-dress": [
+      {
+        "base": "/images/products/seru-dress-1",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/seru-dress-2",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/seru-dress-3",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      },
+      {
+        "base": "/images/products/seru-dress-4",
+        "widths": [
+          480,
+          960,
+          1600
+        ],
+        "aspect": 0.6667
+      }
+    ]
+  },
+  "editorial": {
+    "hero-left": {
+      "base": "/images/editorial/hero-left",
+      "widths": [
+        800,
+        1200,
+        1800
+      ],
+      "aspect": 0.6667
+    },
+    "hero-right": {
+      "base": "/images/editorial/hero-right",
+      "widths": [
+        800,
+        1200,
+        1800
+      ],
+      "aspect": 0.6667
+    },
+    "brand-one": {
+      "base": "/images/editorial/brand-one",
+      "widths": [
+        480,
+        960
+      ],
+      "aspect": 0.8
+    },
+    "brand-two": {
+      "base": "/images/editorial/brand-two",
+      "widths": [
+        480,
+        960
+      ],
+      "aspect": 0.8018
+    },
+    "brand-three": {
+      "base": "/images/editorial/brand-three",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.7507
+    },
+    "collection-dresses": {
+      "base": "/images/editorial/collection-dresses",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.6667
+    },
+    "collection-separates": {
+      "base": "/images/editorial/collection-separates",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.6667
+    },
+    "collection-sets": {
+      "base": "/images/editorial/collection-sets",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.6667
+    },
+    "house": {
+      "base": "/images/editorial/house",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.5
+    },
+    "made-to-order": {
+      "base": "/images/editorial/made-to-order",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.5
+    },
+    "request": {
+      "base": "/images/editorial/request",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.5
+    },
+    "collection-cotton": {
+      "base": "/images/editorial/collection-cotton",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.6667
+    },
+    "collection-silk-linen": {
+      "base": "/images/editorial/collection-silk-linen",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.6667
+    },
+    "house-two": {
+      "base": "/images/editorial/house-two",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.6667
+    },
+    "collection-all": {
+      "base": "/images/editorial/collection-all",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.6667
+    },
+    "house-three": {
+      "base": "/images/editorial/house-three",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.6667
+    }
+  }
+}

@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+/* The wordmark only. Everything else on this site is Helvetica. */
+@font-face {
+  font-family: "Coax";
+  src: url("/fonts/Coax-Regular.woff2") format("woff2"),
+       url("/fonts/Coax-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ───────────────────────── AYU design tokens ─────────────────────────
+   Typography is the whole identity: Helvetica, 11px, uppercase, set solid
+   with no added tracking. Space comes from the layout, not the letterforms.
+   Body copy is the only lowercase voice. */
+
+:root {
+  --paper: #f6f7f1;
+  --ink: #1a1a1a;
+  --ink-soft: #363636;
+  --ink-mute: #8c8c8c;
+  --rule: #1a1a1a;   /* every divider on the site is a black hairline */
+  --clay: #eceee4;   /* image placeholder, a shade under the paper */
+
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-wordmark: "Coax", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* One size for everything, set solid with no added tracking. */
+  --t-label: 11px;      /* nav, buttons, product titles, meta — ALL CAPS */
+  --t-body: 11px;       /* running copy */
+  --t-display: 11px;    /* hero/section headings stay at label size */
+  --track: 0;
+  --track-wide: 0;
+
+  --header-h: 104px;
+  /* The landing header is taller while the wordmark is at full size; the
+     hero reserves that height so it is never cut off at the top of the page. */
+  --header-h-landing: 130px;
+  --gutter: 24px;
+  --gutter-grid: 8px;   /* product grids run near the edge, as tight as the gap */
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 40px; --header-h-landing: 150px; }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-mute: var(--ink-mute);
+  --color-rule: var(--rule);
+  --color-clay: var(--clay);
+  --font-sans: var(--font-sans);
+}
+
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+/* The one typographic primitive the whole site is built from. */
+.label {
+  font-size: var(--t-label);
+  line-height: 1.5;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.label-wide { letter-spacing: var(--track-wide); }
+
+/* AYU, set in the brand face.
+   --wm runs 1 → 0 as the landing page scrolls, taking the mark from large
+   down to its settled size. It is 0 (settled) everywhere else. */
+.wordmark {
+  font-family: var(--font-wordmark);
+  font-size: calc(26px + 14px * var(--wm, 0));
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .wordmark { font-size: calc(30px + 30px * var(--wm, 0)); }
+}
+.label-mute { color: var(--ink-mute); }
+
+.copy {
+  font-size: var(--t-body);
+  line-height: 1.75;
+  color: var(--ink-soft);
+  font-weight: 300;
+}
+
+.copy p + p { margin-top: 1.25em; }
+
+/* Links are underlined only on intent — Poeticare restraint. */
+a { color: inherit; text-decoration: none; }
+.link-underline { position: relative; }
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after { transform: scaleX(1); }
+
+.rule { border-top: 1px solid var(--rule); }
+
+.shell { padding-inline: var(--gutter); }
+/* Full-bleed grid: the cards take the width, the gutter is only a hairline. */
+.shell-grid { padding-inline: var(--gutter-grid); }
+
+input, select, textarea, button { font: inherit; letter-spacing: inherit; color: inherit; }
+
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 10px 0;
+  font-size: var(--t-label);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 300ms ease;
+}
+.field::placeholder { color: var(--ink-mute); text-transform: uppercase; }
+.field:focus { border-color: var(--ink); }
+textarea.field { text-transform: none; letter-spacing: 0; font-size: var(--t-body); resize: vertical; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--t-label);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 300ms ease;
+}
+.btn:hover { opacity: 0.55; }
+.btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+
+/* Kept as an alias so older usages stay valid. */
+.btn-ghost { background: transparent; }
+
+/* Slow, quiet entrances. Nothing bounces on this site. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* Editorial body copy from the CMS — the only place long-form HTML lands. */
+.prose-ayu h2 {
+  font-size: var(--t-label);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-top: 3.5em;
+  margin-bottom: 1em;
+}
+.prose-ayu p + p { margin-top: 1.25em; }
+.prose-ayu p { text-wrap: pretty; }
+.prose-ayu strong { font-weight: 400; color: var(--ink); }
+.prose-ayu a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Scroll reveal — a slow rise, and nothing at all for reduced motion. */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Scroll dissolve: panels crossfade in place while the stage is pinned,
+   with a numbered index down the left marking where you are. */
+.dissolve { position: relative; }
+
+.dissolve-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-block: 7rem 4rem;
+}
+
+.dissolve-index ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+}
+
+.dissolve-index-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  color: var(--ink-mute);
+  cursor: pointer;
+  text-align: left;
+  transition: color 400ms ease;
+}
+
+.dissolve-index-item[data-active="true"] { color: var(--ink); }
+.dissolve-index-item:hover { color: var(--ink); }
+
+.dissolve-index-number { font-variant-numeric: tabular-nums; }
+
+.dissolve-panels { display: flex; flex-direction: column; gap: 5rem; }
+.dissolve-panel { opacity: 1; }
+
+@media (min-width: 768px) {
+  /* Shorter than a screen per panel, so the section moves at a brisker pace. */
+  .dissolve { height: calc(var(--panels) * 62svh); }
+
+  .dissolve-stage {
+    position: sticky;
+    top: var(--header-h);
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) 3fr;
+    align-items: start;
+    gap: 4rem;
+    height: calc(100svh - var(--header-h));
+    padding-block: 9rem 2.5rem;
+  }
+
+  .dissolve-index ol {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .dissolve-panels { display: grid; gap: 0; }
+
+  .dissolve-panel {
+    grid-area: 1 / 1;          /* every panel in the same cell */
+    opacity: var(--o, 1);
+    pointer-events: none;
+    will-change: opacity;
+  }
+
+  .dissolve-panel[data-active="true"] { pointer-events: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dissolve { height: auto; }
+  .dissolve-stage {
+    position: static;
+    display: flex;
+    height: auto;
+    padding-block: 7rem 4rem;
+  }
+  .dissolve-panels { display: flex; gap: 5rem; }
+  .dissolve-panel { grid-area: auto; opacity: 1; pointer-events: auto; }
+}
