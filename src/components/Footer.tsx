@@ -4,11 +4,11 @@ import { site } from "@/content/site";
 export function Footer() {
   return (
     <footer className="rule mt-32">
-      <div className="shell py-16 text-center">
+      <div className="shell py-16 text-center md:text-left">
         <div className="grid gap-12 md:grid-cols-4">
           <div>
             <p className="wordmark" style={{ fontSize: 18 }}>{site.name}</p>
-            <p className="copy mx-auto mt-4 max-w-[28ch]">{site.tagline}, by a small team of makers.</p>
+            <p className="copy mx-auto mt-4 max-w-[28ch] md:mx-0">{site.tagline}, by a small team of makers.</p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 md:contents">
@@ -38,7 +38,7 @@ export function Footer() {
 
           </div>
 
-          <div className="flex flex-col items-center gap-3">
+          <div className="flex flex-col items-center gap-3 md:items-start">
             <a href={`mailto:${site.email}`} className="label link-underline">
               {site.email}
             </a>
@@ -53,7 +53,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col items-center gap-2 md:flex-row md:justify-center md:gap-8">
+        <div className="mt-20 flex flex-col items-center gap-2 md:flex-row md:items-start md:justify-start md:gap-10">
           <p className="label label-mute">© {site.copyrightYear} AYU</p>
           <p className="label label-mute">{site.credit}</p>
         </div>
