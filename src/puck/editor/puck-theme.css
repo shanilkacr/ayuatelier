@@ -1,0 +1,373 @@
+/* The site hides [data-reveal] blocks until a scroll observer shows them. That
+   observer does not run inside the editor preview, so always show them here.
+   This file is only loaded on /admin routes, and Puck copies it into the
+   preview iframe, so the public site is unaffected. */
+[data-reveal],
+.reveal-ready [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Light builder chrome — Puck block cards stay white; panel text must be dark. */
+
+.ayu-editor {
+  --ayu-ui-bg: #f5f5f5;
+  --ayu-ui-surface: #ffffff;
+  --ayu-ui-border: #e0e0e0;
+  --ayu-ui-text: #1a1a1a;
+  --ayu-ui-muted: #6b6b6b;
+  --ayu-ui-canvas: #ebebeb;
+
+  /* Use Puck’s default grey scale (do not invert). */
+  --puck-font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.ayu-editor,
+.ayu-editor * {
+  box-sizing: border-box;
+}
+
+.ayu-editor-shell {
+  display: grid;
+  grid-template-rows: 48px 1fr;
+  height: 100vh;
+  width: 100vw;
+  background: var(--ayu-ui-bg);
+  color: var(--ayu-ui-text);
+  font-size: 12px;
+}
+
+.ayu-editor-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ayu-ui-border);
+  background: var(--ayu-ui-surface);
+}
+
+.ayu-editor-topbar-left,
+.ayu-editor-topbar-center,
+.ayu-editor-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ayu-editor-page-name {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ayu-ui-text);
+}
+
+.ayu-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--ayu-ui-border);
+  color: var(--ayu-ui-muted);
+  background: var(--ayu-ui-bg);
+}
+
+.ayu-badge.is-live {
+  border-color: #b8d4be;
+  color: #2d5a38;
+  background: #eff8f0;
+}
+
+.ayu-editor-body {
+  display: grid;
+  grid-template-columns: 280px 1fr 300px;
+  min-height: 0;
+}
+
+.ayu-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--ayu-ui-border);
+  background: var(--ayu-ui-surface);
+  color: var(--ayu-ui-text);
+}
+
+.ayu-panel-right {
+  border-right: none;
+  border-left: 1px solid var(--ayu-ui-border);
+}
+
+.ayu-panel-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--ayu-ui-border);
+  background: var(--ayu-ui-surface);
+}
+
+.ayu-panel-tab {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ayu-ui-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.ayu-panel-tab.is-active {
+  color: var(--ayu-ui-text);
+  box-shadow: inset 0 -2px 0 var(--ayu-ui-text);
+}
+
+.ayu-panel-content {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  color: var(--ayu-ui-text);
+}
+
+.ayu-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--ayu-ui-canvas);
+  padding: 16px;
+}
+
+.ayu-device-frame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--ayu-ui-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper, #f5f0e8);
+  transition: max-width 0.2s ease;
+}
+
+.ayu-device-frame[data-w="768"] {
+  max-width: 768px;
+}
+
+.ayu-device-frame[data-w="390"] {
+  max-width: 390px;
+}
+
+.ayu-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--ayu-ui-border);
+  background: var(--ayu-ui-surface);
+  color: var(--ayu-ui-text);
+  cursor: pointer;
+}
+
+.ayu-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ayu-icon-btn.is-active {
+  border-color: #999;
+  background: var(--ayu-ui-bg);
+}
+
+.ayu-btn-primary,
+.ayu-btn-secondary {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.ayu-btn-primary {
+  background: var(--ayu-ui-text);
+  color: #fff;
+}
+
+.ayu-btn-secondary {
+  background: var(--ayu-ui-surface);
+  color: var(--ayu-ui-text);
+  border-color: var(--ayu-ui-border);
+}
+
+.ayu-btn-primary:disabled,
+.ayu-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ayu-btn-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.ayu-btn-ghost {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ayu-ui-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ayu-btn-ghost:hover:not(:disabled) {
+  color: var(--ayu-ui-text);
+  background: var(--ayu-ui-bg);
+}
+
+.ayu-btn-ghost:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ayu-page-select {
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--ayu-ui-border);
+  background: var(--ayu-ui-surface);
+  color: var(--ayu-ui-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ayu-status {
+  font-size: 11px;
+  color: var(--ayu-ui-muted);
+}
+
+.ayu-block-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  color: var(--puck-color-grey-02);
+  font-size: 12px;
+}
+
+.ayu-block-item svg {
+  flex-shrink: 0;
+  color: var(--ayu-ui-muted);
+}
+
+.ayu-block-item-label {
+  color: var(--puck-color-grey-02);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ayu-field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ayu-ui-muted);
+}
+
+.ayu-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ayu-ui-border);
+  background: #fff;
+  color: var(--ayu-ui-text);
+  font-size: 12px;
+}
+
+.ayu-field-segmented {
+  display: flex;
+  gap: 4px;
+}
+
+.ayu-field-segmented button {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--ayu-ui-border);
+  background: #fff;
+  color: var(--ayu-ui-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ayu-field-segmented button.is-active {
+  border-color: #999;
+  color: var(--ayu-ui-text);
+  background: var(--ayu-ui-bg);
+}
+
+.ayu-image-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ayu-image-preview {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--ayu-ui-border);
+  max-height: 120px;
+}
+
+.ayu-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ayu-image-actions .hidden {
+  display: none;
+}
+
+.ayu-field-error {
+  font-size: 11px;
+  color: #b33;
+}
+
+.ayu-editor .Puck-root {
+  height: 100%;
+}
+
+.ayu-editor [class*="Puck"] {
+  font-family: var(--puck-font-family);
+}
+
+/* Puck drawer cards: explicit dark text (fixes inherited light color from old dark shell). */
+.ayu-editor [class*="DrawerItem-draggable"] {
+  color: var(--puck-color-grey-02) !important;
+}
+
+.ayu-editor [class*="DrawerItem-name"] {
+  color: var(--puck-color-grey-02);
+}
+
+/* Fields panel inputs */
+.ayu-editor .ayu-panel-content input,
+.ayu-editor .ayu-panel-content textarea,
+.ayu-editor .ayu-panel-content select {
+  color: var(--ayu-ui-text);
+}
+
+/* Layer tree */
+.ayu-editor [class*="LayerTree"] {
+  color: var(--puck-color-grey-03);
+}

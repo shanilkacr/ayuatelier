@@ -1,35 +1,56 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import type { Data } from "@measured/puck";
+import { isSanityConfigured } from "@/lib/sanity/client";
+import * as files from "@/puck/store/files";
+import * as sanity from "@/puck/store/sanity";
 
-/**
- * Phase 1 storage for editor-made pages: a JSON file per page, committed to
- * the repo and prerendered at build. Phase 2 replaces these two functions
- * with Sanity reads/writes — nothing else in the app touches Puck data.
- */
+export type PageKind = "draft" | "published";
 
-const DIR = path.join(process.cwd(), "src", "content", "puck");
-
-export async function readPuckPage(slug: string): Promise<Data | null> {
-  try {
-    const file = await fs.readFile(path.join(DIR, `${slug}.json`), "utf8");
-    return JSON.parse(file) as Data;
-  } catch {
-    return null;
+export async function getPage(pagePath: string, kind: PageKind): Promise<Data | null> {
+  if (isSanityConfigured()) {
+    return sanity.sanityGetPage(pagePath, kind);
   }
+  return files.fileGetPage(pagePath, kind);
+}
+
+export async function savePageDraft(pagePath: string, data: Data): Promise<void> {
+  if (isSanityConfigured()) {
+    await sanity.sanitySaveDraft(pagePath, data);
+    return;
+  }
+  await files.fileSaveDraft(pagePath, data);
+}
+
+export async function publishPage(pagePath: string): Promise<void> {
+  if (isSanityConfigured()) {
+    await sanity.sanityPublish(pagePath);
+    return;
+  }
+  await files.filePublish(pagePath);
+}
+
+export async function discardDraft(pagePath: string): Promise<void> {
+  if (isSanityConfigured()) return sanity.sanityDiscardDraft(pagePath);
+  return files.fileDiscardDraft(pagePath);
+}
+
+/** Removes the page's Puck data entirely, so the hardcoded page renders again. */
+export async function unpublishPage(pagePath: string): Promise<void> {
+  if (isSanityConfigured()) return sanity.sanityUnpublish(pagePath);
+  return files.fileUnpublish(pagePath);
+}
+
+export async function getPageStatus(pagePath: string) {
+  if (isSanityConfigured()) {
+    return sanity.sanityPageStatus(pagePath);
+  }
+  return files.filePageStatus(pagePath);
+}
+
+/** @deprecated Use getPage(path, "published") */
+export async function readPuckPage(slug: string): Promise<Data | null> {
+  return getPage(`pages/${slug}`, "published");
 }
 
 export async function listPuckPages(): Promise<string[]> {
-  try {
-    const entries = await fs.readdir(DIR);
-    return entries.filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, ""));
-  } catch {
-    return [];
-  }
-}
-
-export async function writePuckPage(slug: string, data: Data): Promise<void> {
-  if (!/^[a-z0-9-]+$/.test(slug)) throw new Error("Invalid slug.");
-  await fs.mkdir(DIR, { recursive: true });
-  await fs.writeFile(path.join(DIR, `${slug}.json`), JSON.stringify(data, null, 2), "utf8");
+  return files.listLegacyPuckSlugs();
 }
