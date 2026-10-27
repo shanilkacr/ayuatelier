@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { site } from "@/content/site";
+import { getPublishedChrome } from "@/puck/getPublishedPage";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -23,7 +24,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const chrome = await getPublishedChrome();
   return (
     <html lang="en">
       <head>
@@ -36,16 +38,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           crossOrigin="anonymous"
         />
       </head>
-      <body>
+      {/* Browser extensions (ColorZilla sets cz-shortcut-listen) mutate body before hydration. */}
+      <body suppressHydrationWarning>
         <a href="#main" className="sr-only focus:not-sr-only label shell">
           Skip to content
         </a>
 
         <SmoothScroll />
         <RevealOnScroll />
-        <Header />
+        <Header chrome={chrome} />
         <main id="main">{children}</main>
-        <Footer />
+        <Footer chrome={chrome} />
       </body>
     </html>
   );

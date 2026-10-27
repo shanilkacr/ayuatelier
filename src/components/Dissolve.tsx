@@ -18,9 +18,12 @@ import { Children, useEffect, useRef, useState } from "react";
 export function Dissolve({
   labels,
   children,
+  editing = false,
 }: {
   labels: string[];
   children: React.ReactNode;
+  /** Static stacked layout for the page editor, where window scroll is not the page. */
+  editing?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const items = Children.toArray(children);
@@ -112,6 +115,28 @@ export function Dissolve({
       return;
     }
     window.scrollTo({ top, behavior: "smooth" });
+  }
+
+  if (editing) {
+    return (
+      <div className="dissolve dissolve--editing">
+        {items.map((child, i) => (
+          <div key={labels[i] ?? i} className="dissolve-stage shell dissolve-stage--editing">
+            <nav className="dissolve-index" aria-label="On the house">
+              <ol>
+                <li>
+                  <span className="label dissolve-index-item" data-active="true">
+                    <span className="dissolve-index-number">{`0${i + 1}`}</span>
+                    <span>{labels[i]}</span>
+                  </span>
+                </li>
+              </ol>
+            </nav>
+            <div className="dissolve-panels">{child}</div>
+          </div>
+        ))}
+      </div>
+    );
   }
 
   return (

@@ -1,0 +1,134 @@
+{
+  "draft": {
+    "headerLogoUrl": "",
+    "headerLogoText": "AYU",
+    "nav": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "The House",
+        "href": "/pages/house"
+      },
+      {
+        "label": "Wardrobe",
+        "href": "/collections/all"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections"
+      },
+      {
+        "label": "Made to Order",
+        "href": "/pages/made-to-order"
+      }
+    ],
+    "footerLogoUrl": "",
+    "footerLogoText": "AYU",
+    "footerTagline": "Made to order in the south of Sri Lanka, by a small team of makers.",
+    "footerPrimary": [
+      {
+        "label": "The House",
+        "href": "/pages/house"
+      },
+      {
+        "label": "Wardrobe",
+        "href": "/collections/all"
+      },
+      {
+        "label": "Made to Order",
+        "href": "/pages/made-to-order"
+      },
+      {
+        "label": "Stockists",
+        "href": "/pages/stockists"
+      }
+    ],
+    "footerSecondary": [
+      {
+        "label": "Care",
+        "href": "/pages/care"
+      },
+      {
+        "label": "Shipping & Returns",
+        "href": "/pages/shipping-returns"
+      },
+      {
+        "label": "Terms",
+        "href": "/pages/terms"
+      },
+      {
+        "label": "Privacy",
+        "href": "/pages/privacy"
+      }
+    ]
+  },
+  "updatedAt": "2026-10-27T07:09:08.800Z",
+  "published": {
+    "headerLogoUrl": "",
+    "headerLogoText": "AYU",
+    "nav": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "The House",
+        "href": "/pages/house"
+      },
+      {
+        "label": "Wardrobe",
+        "href": "/collections/all"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections"
+      },
+      {
+        "label": "Made to Order",
+        "href": "/pages/made-to-order"
+      }
+    ],
+    "footerLogoUrl": "",
+    "footerLogoText": "AYU",
+    "footerTagline": "Made to order in the south of Sri Lanka, by a small team of makers.",
+    "footerPrimary": [
+      {
+        "label": "The House",
+        "href": "/pages/house"
+      },
+      {
+        "label": "Wardrobe",
+        "href": "/collections/all"
+      },
+      {
+        "label": "Made to Order",
+        "href": "/pages/made-to-order"
+      },
+      {
+        "label": "Stockists",
+        "href": "/pages/stockists"
+      }
+    ],
+    "footerSecondary": [
+      {
+        "label": "Care",
+        "href": "/pages/care"
+      },
+      {
+        "label": "Shipping & Returns",
+        "href": "/pages/shipping-returns"
+      },
+      {
+        "label": "Terms",
+        "href": "/pages/terms"
+      },
+      {
+        "label": "Privacy",
+        "href": "/pages/privacy"
+      }
+    ]
+  },
+  "publishedAt": "2026-10-27T07:09:08.800Z"
+}

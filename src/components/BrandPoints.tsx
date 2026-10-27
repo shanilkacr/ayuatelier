@@ -5,10 +5,16 @@ import type { BrandPoint } from "@/content/pageDefaults";
 import { defaultBrandPoints } from "@/content/pageDefaults";
 
 /** Three panels on the brand, dissolving into one another as you scroll. */
-export function BrandPoints({ points = defaultBrandPoints }: { points?: BrandPoint[] }) {
+export function BrandPoints({
+  points = defaultBrandPoints,
+  editing = false,
+}: {
+  points?: BrandPoint[];
+  editing?: boolean;
+}) {
   return (
     <section>
-      <Dissolve labels={points.map((point) => point.title)}>
+      <Dissolve labels={points.map((point) => point.title)} editing={editing}>
         {points.map((point) => (
           <article
             key={point.title}
@@ -22,7 +28,7 @@ export function BrandPoints({ points = defaultBrandPoints }: { points?: BrandPoi
               image={point.image}
               ratio={0.75}
               sizes="(max-width: 768px) 100vw, 32vw"
-              className="max-h-[52svh] md:max-h-[60svh]"
+              className={editing ? "" : "max-h-[52svh] md:max-h-[60svh]"}
             />
 
             <div className="border-t border-rule pt-6 text-left">

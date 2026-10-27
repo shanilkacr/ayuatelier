@@ -11,7 +11,9 @@
         "props": {
           "id": "HomeHero-seed-0",
           "leftImageAlt": "AYU — Atelier One",
-          "rightImageAlt": "AYU — Atelier One"
+          "rightImageAlt": "AYU — Atelier One",
+          "leftImageUrl": "/images/products/pahana-tiered-dress-3",
+          "rightImageUrl": "/images/editorial/house-two"
         }
       },
       {
@@ -25,7 +27,7 @@
               "note": "Four to eight weeks, by one pair of hands",
               "linkLabel": "How it works",
               "linkHref": "/pages/made-to-order",
-              "imageUrl": "/images/editorial/brand-one",
+              "imageUrl": "/images/editorial/collection-dresses",
               "imageAlt": "Made by hand"
             },
             {
@@ -34,7 +36,7 @@
               "note": "Sourced, woven, dyed and sewn in the south",
               "linkLabel": "The house",
               "linkHref": "/pages/house",
-              "imageUrl": "/images/editorial/brand-two",
+              "imageUrl": "/images/editorial/collection-sets",
               "imageAlt": "From the island"
             },
             {
@@ -70,7 +72,7 @@
     ],
     "zones": {}
   },
-  "updatedAt": "2026-10-22T09:33:33.865Z",
+  "updatedAt": "2026-10-27T06:07:16.273Z",
   "published": {
     "root": {
       "props": {
@@ -83,7 +85,9 @@
         "props": {
           "id": "HomeHero-seed-0",
           "leftImageAlt": "AYU — Atelier One",
-          "rightImageAlt": "AYU — Atelier One"
+          "rightImageAlt": "AYU — Atelier One",
+          "leftImageUrl": "/images/products/pahana-tiered-dress-3",
+          "rightImageUrl": "/images/editorial/house-two"
         }
       },
       {
@@ -97,7 +101,7 @@
               "note": "Four to eight weeks, by one pair of hands",
               "linkLabel": "How it works",
               "linkHref": "/pages/made-to-order",
-              "imageUrl": "/images/editorial/brand-one",
+              "imageUrl": "/images/editorial/collection-dresses",
               "imageAlt": "Made by hand"
             },
             {
@@ -106,7 +110,7 @@
               "note": "Sourced, woven, dyed and sewn in the south",
               "linkLabel": "The house",
               "linkHref": "/pages/house",
-              "imageUrl": "/images/editorial/brand-two",
+              "imageUrl": "/images/editorial/collection-sets",
               "imageAlt": "From the island"
             },
             {
@@ -142,5 +146,5 @@
     ],
     "zones": {}
   },
-  "publishedAt": "2026-10-22T09:33:33.865Z"
+  "publishedAt": "2026-10-27T06:07:16.273Z"
 }

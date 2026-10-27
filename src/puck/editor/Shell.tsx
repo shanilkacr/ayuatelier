@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Puck, usePuck } from "@measured/puck";
 import {
   Monitor,
@@ -23,6 +23,7 @@ import {
   revertToOriginalAction,
   saveDraftAction,
 } from "@/puck/actions";
+import { ChromeFields, useChromeEditor } from "./chromeEditor";
 
 const VIEWPORTS = [
   { id: "desktop", width: 1280, icon: Monitor },
@@ -39,6 +40,7 @@ function TopBar({
 }) {
   const router = useRouter();
   const { appState, history, dispatch } = usePuck();
+  const { chrome } = useChromeEditor();
   const [status, setStatus] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const viewportWidth = appState.ui.viewports.current.width;
@@ -61,10 +63,10 @@ function TopBar({
       try {
         const data = appState.data;
         if (mode === "draft") {
-          await saveDraftAction(path, data);
+          await saveDraftAction(path, data, chrome);
           setStatus("Draft saved.");
         } else {
-          await publishPageAction(path, data);
+          await publishPageAction(path, data, chrome);
           setStatus("Published.");
           router.refresh();
         }
@@ -197,6 +199,17 @@ function TopBar({
   );
 }
 
+function SyncChromeSelection() {
+  const itemSelector = usePuck().appState.ui.itemSelector;
+  const { setTarget } = useChromeEditor();
+
+  useEffect(() => {
+    if (itemSelector) setTarget(null);
+  }, [itemSelector, setTarget]);
+
+  return null;
+}
+
 function LeftPanel() {
   const [tab, setTab] = useState<"blocks" | "layers">("blocks");
 
@@ -244,8 +257,12 @@ export function EditorShell({
   path: EditablePath;
   hasPublished: boolean;
 }) {
+  const { target } = useChromeEditor();
+  const title = target === "header" ? "Header" : target === "footer" ? "Footer" : "Properties";
+
   return (
     <div className="ayu-editor-shell">
+      <SyncChromeSelection />
       <TopBar path={path} hasPublished={hasPublished} />
       <div className="ayu-editor-body">
         <LeftPanel />
@@ -253,11 +270,11 @@ export function EditorShell({
         <aside className="ayu-panel ayu-panel-right">
           <div className="ayu-panel-tabs">
             <span className="ayu-panel-tab is-active" style={{ cursor: "default" }}>
-              Properties
+              {title}
             </span>
           </div>
           <div className="ayu-panel-content">
-            <Puck.Fields wrapFields />
+            {target ? <ChromeFields /> : <Puck.Fields wrapFields />}
           </div>
         </aside>
       </div>

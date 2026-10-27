@@ -1,0 +1,116 @@
+{
+  "draft": {
+    "root": {
+      "props": {
+        "title": "Made to Order"
+      }
+    },
+    "content": [
+      {
+        "type": "PageHero",
+        "props": {
+          "id": "PageHero-seed-0",
+          "title": "Made to Order",
+          "imageAlt": "AYU — made to order"
+        }
+      },
+      {
+        "type": "Steps",
+        "props": {
+          "id": "Steps-seed-1",
+          "heading": "How it works",
+          "steps": [
+            {
+              "step": "01",
+              "title": "Request",
+              "body": "Choose a piece and tell us the colourway, the size or your measurements. Nothing is committed."
+            },
+            {
+              "step": "02",
+              "title": "Confirmation",
+              "body": "We reply within two working days with the cloth, the lead time and the price."
+            },
+            {
+              "step": "03",
+              "title": "Making",
+              "body": "On your word the cloth is cut — four to eight weeks, by one maker."
+            },
+            {
+              "step": "04",
+              "title": "Delivery",
+              "body": "Sent from the south, insured and tracked, within three days of being finished."
+            }
+          ]
+        }
+      },
+      {
+        "type": "RequestSection",
+        "props": {
+          "id": "RequestSection-seed-2",
+          "heading": "Begin a request",
+          "intro": "Choose the piece you have in mind. We read every request ourselves and reply within two working days — questions are always welcome.",
+          "imageAlt": "Begin a request"
+        }
+      }
+    ],
+    "zones": {}
+  },
+  "updatedAt": "2026-10-27T07:09:08.788Z",
+  "published": {
+    "root": {
+      "props": {
+        "title": "Made to Order"
+      }
+    },
+    "content": [
+      {
+        "type": "PageHero",
+        "props": {
+          "id": "PageHero-seed-0",
+          "title": "Made to Order",
+          "imageAlt": "AYU — made to order"
+        }
+      },
+      {
+        "type": "Steps",
+        "props": {
+          "id": "Steps-seed-1",
+          "heading": "How it works",
+          "steps": [
+            {
+              "step": "01",
+              "title": "Request",
+              "body": "Choose a piece and tell us the colourway, the size or your measurements. Nothing is committed."
+            },
+            {
+              "step": "02",
+              "title": "Confirmation",
+              "body": "We reply within two working days with the cloth, the lead time and the price."
+            },
+            {
+              "step": "03",
+              "title": "Making",
+              "body": "On your word the cloth is cut — four to eight weeks, by one maker."
+            },
+            {
+              "step": "04",
+              "title": "Delivery",
+              "body": "Sent from the south, insured and tracked, within three days of being finished."
+            }
+          ]
+        }
+      },
+      {
+        "type": "RequestSection",
+        "props": {
+          "id": "RequestSection-seed-2",
+          "heading": "Begin a request",
+          "intro": "Choose the piece you have in mind. We read every request ourselves and reply within two working days — questions are always welcome.",
+          "imageAlt": "Begin a request"
+        }
+      }
+    ],
+    "zones": {}
+  },
+  "publishedAt": "2026-10-27T07:09:08.788Z"
+}

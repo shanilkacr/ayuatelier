@@ -3,6 +3,39 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { isSanityConfigured, getSanityClients } from "@/lib/sanity/client";
 
+export type EditorSanityImage = {
+  id: string;
+  url: string;
+  label: string;
+};
+
+export async function listEditorImagesAction(): Promise<EditorSanityImage[]> {
+  await requireAdmin();
+
+  if (!isSanityConfigured()) {
+    return [];
+  }
+
+  const { read } = getSanityClients();
+  const rows = await read.fetch<
+    { _id: string; url: string | null; originalFilename?: string | null }[]
+  >(
+    `*[_type == "sanity.imageAsset"] | order(_createdAt desc)[0...200]{
+      _id,
+      url,
+      originalFilename
+    }`,
+  );
+
+  return rows
+    .filter((row) => row.url)
+    .map((row) => ({
+      id: row._id,
+      url: row.url!,
+      label: row.originalFilename?.trim() || "Uploaded image",
+    }));
+}
+
 export async function uploadEditorImageAction(formData: FormData): Promise<string> {
   await requireAdmin();
 

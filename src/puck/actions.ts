@@ -12,6 +12,9 @@ import {
   unpublishPage,
 } from "@/puck/store";
 import { getSeedData } from "@/puck/seedData";
+import type { SiteChrome } from "@/content/siteChrome";
+import { normalizeChrome } from "@/content/siteChrome";
+import { publishChrome, saveChromeDraft } from "@/puck/store/chrome";
 
 function assertEditablePath(path: string): EditablePath {
   if (!EDITABLE_PATHS.includes(path as EditablePath)) {
@@ -26,19 +29,34 @@ function assertPuckData(data: Data): void {
   }
 }
 
-export async function saveDraftAction(path: string, data: Data): Promise<void> {
+export async function saveDraftAction(
+  path: string,
+  data: Data,
+  chrome?: SiteChrome,
+): Promise<void> {
   await requireAdmin();
   const editable = assertEditablePath(path);
   assertPuckData(data);
   await savePageDraft(editable, data);
+  if (chrome) await saveChromeDraft(normalizeChrome(chrome));
 }
 
-export async function publishPageAction(path: string, data: Data): Promise<void> {
+export async function publishPageAction(
+  path: string,
+  data: Data,
+  chrome?: SiteChrome,
+): Promise<void> {
   await requireAdmin();
   assertPuckData(data);
   const editable = assertEditablePath(path);
   await savePageDraft(editable, data);
   await publishPage(editable);
+  if (chrome) {
+    await saveChromeDraft(normalizeChrome(chrome));
+    await publishChrome();
+    revalidateTag("puck:chrome", "max");
+    revalidatePath("/", "layout");
+  }
   revalidateTag(`puck:${editable}`, "max");
   revalidatePath(editablePathToHref(editable));
 }

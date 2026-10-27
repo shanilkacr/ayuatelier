@@ -1,20 +1,36 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { defaultChrome, type SiteChrome } from "@/content/siteChrome";
+import { siteImagePreviewUrl } from "@/puck/editor/siteImageLibrary";
 
-export function Footer() {
+function logoSrc(url: string): string {
+  if (url.startsWith("http")) return url;
+  return siteImagePreviewUrl(url);
+}
+
+export function Footer({ chrome = defaultChrome() }: { chrome?: SiteChrome }) {
   return (
     <footer className="rule mt-32">
       <div className="shell py-16 text-center md:text-left">
         <div className="grid gap-12 md:grid-cols-4">
           <div>
-            <p className="wordmark" style={{ fontSize: 18 }}>{site.name}</p>
-            <p className="copy mx-auto mt-4 max-w-[28ch] md:mx-0">{site.tagline}, by a small team of makers.</p>
+            {chrome.footerLogoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={logoSrc(chrome.footerLogoUrl)}
+                alt={chrome.footerLogoText}
+                style={{ height: 22, width: "auto" }}
+              />
+            ) : (
+              <p className="wordmark" style={{ fontSize: 18 }}>{chrome.footerLogoText}</p>
+            )}
+            <p className="copy mx-auto mt-4 max-w-[28ch] md:mx-0">{chrome.footerTagline}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 md:contents">
           <nav aria-label="Collection">
             <ul className="flex flex-col gap-3">
-              {site.footer.primary.map((item) => (
+              {chrome.footerPrimary.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="label link-underline">
                     {item.label}
@@ -26,7 +42,7 @@ export function Footer() {
 
           <nav aria-label="Information">
             <ul className="flex flex-col gap-3">
-              {site.footer.secondary.map((item) => (
+              {chrome.footerSecondary.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="label link-underline">
                     {item.label}

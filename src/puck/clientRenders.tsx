@@ -43,8 +43,9 @@ export const clientRenders = {
 
   BrandPoints: {
     ...puckComponentDefs.BrandPoints,
-    render: ({ points }) => (
+    render: ({ points, puck }) => (
       <BrandPoints
+        editing={Boolean(puck?.isEditing)}
         points={(points ?? defaultBrandPoints).map((point, i) => ({
           title: point.title,
           body: point.body,

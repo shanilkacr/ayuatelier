@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { Media } from "./Media";
 import { site } from "@/content/site";
+import type { ChromeLink } from "@/content/siteChrome";
 import { editorialImage } from "@/content/products";
 
 /**
@@ -12,7 +13,17 @@ import { editorialImage } from "@/content/products";
  * Primary links first, then one image panel through to the wardrobe, then a
  * rule and the quieter links — the shape St Agni uses, in our own type.
  */
-export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function MobileMenu({
+  open,
+  onClose,
+  nav,
+  infoLinks,
+}: {
+  open: boolean;
+  onClose: () => void;
+  nav: ChromeLink[];
+  infoLinks: ChromeLink[];
+}) {
   /* Hold the page still behind the panel. Lenis does the locking: setting
      overflow on body would break the sticky header above it. */
   useEffect(() => {
@@ -40,7 +51,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
     >
       <nav aria-label="Site" className="shell pt-10">
         <ul className="flex flex-col gap-6">
-          {[...site.nav, { label: "Basket", href: "/cart" }].map((item) => (
+          {[...nav, { label: "Basket", href: "/cart" }].map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="label" onClick={onClose}>
                 {item.label}
@@ -69,7 +80,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
 
       <nav aria-label="Information" className="shell py-10">
         <ul className="flex flex-col gap-4">
-          {site.footer.secondary.map((item) => (
+          {infoLinks.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="label label-mute" onClick={onClose}>
                 {item.label}
