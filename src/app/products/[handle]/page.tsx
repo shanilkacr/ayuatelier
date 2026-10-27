@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getCommerce } from "@/lib/commerce";
 import { Media } from "@/components/Media";
@@ -26,7 +27,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function ProductPage({ params }: Props) {
+export default function ProductPage({ params }: Props) {
+  return (
+    <Suspense fallback={<ProductFallback />}>
+      <ProductContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductContent({ params }: Props) {
   const { handle } = await params;
   const commerce = getCommerce();
   const product = await commerce.getProduct(handle);
@@ -128,6 +137,22 @@ export default async function ProductPage({ params }: Props) {
           ))}
         </div>
       </section>
+    </article>
+  );
+}
+
+function ProductFallback() {
+  return (
+    <article className="py-12 md:py-16" aria-busy="true">
+      <div className="shell grid gap-10 md:grid-cols-2 md:gap-20">
+        <div className="aspect-[2/3] bg-clay" />
+        <div className="flex flex-col gap-3 md:pt-1">
+          <div className="h-3 w-40 bg-clay" />
+          <div className="h-3 w-28 bg-clay" />
+          <div className="mt-8 h-3 w-24 bg-clay" />
+          <div className="mt-10 h-16 w-full max-w-[48ch] bg-clay" />
+        </div>
+      </div>
     </article>
   );
 }

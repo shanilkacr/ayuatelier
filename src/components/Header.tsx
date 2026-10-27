@@ -3,16 +3,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/content/site";
+import { defaultChrome, type SiteChrome } from "@/content/siteChrome";
+import { siteImagePreviewUrl } from "@/puck/editor/siteImageLibrary";
 import { MobileMenu } from "./MobileMenu";
 
 /** Distance over which the landing wordmark settles to its normal size. */
 const SHRINK_OVER = 240;
 
-export function Header() {
+function logoSrc(url: string): string {
+  if (!url) return "";
+  if (url.startsWith("http")) return url;
+  return siteImagePreviewUrl(url);
+}
+
+export function Header({
+  pathnameOverride,
+  chrome = defaultChrome(),
+}: {
+  pathnameOverride?: string;
+  chrome?: SiteChrome;
+} = {}) {
   const headerRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const routerPathname = usePathname();
+  const pathname = pathnameOverride ?? routerPathname;
   const isLanding = pathname === "/";
 
   /** 1 at the top of the landing page, 0 once scrolled past SHRINK_OVER. */
@@ -85,14 +99,23 @@ export function Header() {
     };
   }, [isLanding]);
 
-  const wordmark = (
+  const wordmark = chrome.headerLogoUrl ? (
+    <Link href="/" aria-label={chrome.headerLogoText} className="header-logo">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={logoSrc(chrome.headerLogoUrl)}
+        alt={chrome.headerLogoText}
+        style={{ height: `calc(28px + 18px * ${mark})` }}
+      />
+    </Link>
+  ) : (
     <Link
       href="/"
-      aria-label="AYU — home"
+      aria-label={`${chrome.headerLogoText} — home`}
       className="wordmark"
       style={{ "--wm": mark } as React.CSSProperties}
     >
-      AYU
+      {chrome.headerLogoText}
     </Link>
   );
 
@@ -123,7 +146,7 @@ export function Header() {
 
         <nav aria-label="Site" className="mt-5">
           <ul className="flex items-center justify-center gap-10">
-            {site.nav.map((item) => (
+            {chrome.nav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="label link-underline">
                   {item.label}
@@ -141,7 +164,12 @@ export function Header() {
 
       <div className="rule" />
 
-      <MobileMenu open={open} onClose={() => setOpen(false)} />
+      <MobileMenu
+        open={open}
+        onClose={() => setOpen(false)}
+        nav={chrome.nav}
+        infoLinks={chrome.footerSecondary}
+      />
     </header>
   );
 }

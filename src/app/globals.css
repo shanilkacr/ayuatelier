@@ -84,6 +84,15 @@ body {
 /* AYU, set in the brand face.
    --wm runs 1 → 0 as the landing page scrolls, taking the mark from large
    down to its settled size. It is 0 (settled) everywhere else. */
+.header-logo {
+  display: inline-flex;
+  align-items: center;
+}
+.header-logo img {
+  width: auto;
+  display: block;
+}
+
 .wordmark {
   font-family: var(--font-wordmark);
   font-size: calc(26px + 14px * var(--wm, 0));
@@ -276,6 +285,32 @@ textarea.field { text-transform: none; letter-spacing: 0; font-size: var(--t-bod
   }
 
   .dissolve-panel[data-active="true"] { pointer-events: auto; }
+}
+
+/* Editor preview: show each panel in the desktop shape, without scroll pinning. */
+.dissolve--editing { height: auto; }
+.dissolve-stage--editing {
+  position: static;
+  height: auto;
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.7fr) minmax(0, 2.3fr);
+  align-items: start;
+  gap: 2.5rem;
+  padding-block: 3rem;
+}
+.dissolve--editing .dissolve-index { display: block; }
+.dissolve--editing .dissolve-index ol {
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.dissolve--editing .dissolve-panels { display: block; }
+.dissolve--editing .dissolve-panel {
+  grid-area: auto;
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (max-width: 767px) {
+  .dissolve-stage--editing { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

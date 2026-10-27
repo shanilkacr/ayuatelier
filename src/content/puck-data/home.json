@@ -1,0 +1,150 @@
+{
+  "draft": {
+    "root": {
+      "props": {
+        "title": ""
+      }
+    },
+    "content": [
+      {
+        "type": "HomeHero",
+        "props": {
+          "id": "HomeHero-seed-0",
+          "leftImageAlt": "AYU — Atelier One",
+          "rightImageAlt": "AYU — Atelier One",
+          "leftImageUrl": "/images/products/pahana-tiered-dress-3",
+          "rightImageUrl": "/images/editorial/house-two"
+        }
+      },
+      {
+        "type": "BrandPoints",
+        "props": {
+          "id": "BrandPoints-seed-1",
+          "points": [
+            {
+              "title": "Made by hand",
+              "body": "Every piece is cut and sewn by a small team of makers in the south, one garment at a time. We know their names, we pay them before the cloth leaves the loom, and we make nothing until you ask for it. Slowness here is not a style; it is what making well actually takes.",
+              "note": "Four to eight weeks, by one pair of hands",
+              "linkLabel": "How it works",
+              "linkHref": "/pages/made-to-order",
+              "imageUrl": "/images/editorial/collection-dresses",
+              "imageAlt": "Made by hand"
+            },
+            {
+              "title": "From the island",
+              "body": "AYU is made entirely in southern Sri Lanka, within reach of the studio. Handloom cotton from weavers we visit, khadi spun by hand, linen, raw silk, indigo dyed in small batches nearby. Keeping the whole of it on the island is how these crafts stay alive, and how the people who practise them are paid properly.",
+              "note": "Sourced, woven, dyed and sewn in the south",
+              "linkLabel": "The house",
+              "linkHref": "/pages/house",
+              "imageUrl": "/images/editorial/collection-sets",
+              "imageAlt": "From the island"
+            },
+            {
+              "title": "Made to be kept",
+              "body": "Natural fibres, generous seams and finishes that can be opened and repaired. These cloths soften with wear and take years to come into their own. We alter any piece without charge in its first year, because the most sustainable garment is the one already in your wardrobe.",
+              "note": "First alteration free, always",
+              "linkLabel": "Care",
+              "linkHref": "/pages/care",
+              "imageUrl": "/images/editorial/brand-three",
+              "imageAlt": "Made to be kept"
+            }
+          ]
+        }
+      },
+      {
+        "type": "FeaturedProducts",
+        "props": {
+          "id": "FeaturedProducts-seed-2",
+          "title": "Wardrobe",
+          "href": "/collections/all",
+          "action": "View all"
+        }
+      },
+      {
+        "type": "CollectionsList",
+        "props": {
+          "id": "CollectionsList-seed-3",
+          "heading": "Collections",
+          "buttonLabel": "Explore the wardrobe",
+          "buttonHref": "/collections/all"
+        }
+      }
+    ],
+    "zones": {}
+  },
+  "updatedAt": "2026-10-27T06:07:16.273Z",
+  "published": {
+    "root": {
+      "props": {
+        "title": ""
+      }
+    },
+    "content": [
+      {
+        "type": "HomeHero",
+        "props": {
+          "id": "HomeHero-seed-0",
+          "leftImageAlt": "AYU — Atelier One",
+          "rightImageAlt": "AYU — Atelier One",
+          "leftImageUrl": "/images/products/pahana-tiered-dress-3",
+          "rightImageUrl": "/images/editorial/house-two"
+        }
+      },
+      {
+        "type": "BrandPoints",
+        "props": {
+          "id": "BrandPoints-seed-1",
+          "points": [
+            {
+              "title": "Made by hand",
+              "body": "Every piece is cut and sewn by a small team of makers in the south, one garment at a time. We know their names, we pay them before the cloth leaves the loom, and we make nothing until you ask for it. Slowness here is not a style; it is what making well actually takes.",
+              "note": "Four to eight weeks, by one pair of hands",
+              "linkLabel": "How it works",
+              "linkHref": "/pages/made-to-order",
+              "imageUrl": "/images/editorial/collection-dresses",
+              "imageAlt": "Made by hand"
+            },
+            {
+              "title": "From the island",
+              "body": "AYU is made entirely in southern Sri Lanka, within reach of the studio. Handloom cotton from weavers we visit, khadi spun by hand, linen, raw silk, indigo dyed in small batches nearby. Keeping the whole of it on the island is how these crafts stay alive, and how the people who practise them are paid properly.",
+              "note": "Sourced, woven, dyed and sewn in the south",
+              "linkLabel": "The house",
+              "linkHref": "/pages/house",
+              "imageUrl": "/images/editorial/collection-sets",
+              "imageAlt": "From the island"
+            },
+            {
+              "title": "Made to be kept",
+              "body": "Natural fibres, generous seams and finishes that can be opened and repaired. These cloths soften with wear and take years to come into their own. We alter any piece without charge in its first year, because the most sustainable garment is the one already in your wardrobe.",
+              "note": "First alteration free, always",
+              "linkLabel": "Care",
+              "linkHref": "/pages/care",
+              "imageUrl": "/images/editorial/brand-three",
+              "imageAlt": "Made to be kept"
+            }
+          ]
+        }
+      },
+      {
+        "type": "FeaturedProducts",
+        "props": {
+          "id": "FeaturedProducts-seed-2",
+          "title": "Wardrobe",
+          "href": "/collections/all",
+          "action": "View all"
+        }
+      },
+      {
+        "type": "CollectionsList",
+        "props": {
+          "id": "CollectionsList-seed-3",
+          "heading": "Collections",
+          "buttonLabel": "Explore the wardrobe",
+          "buttonHref": "/collections/all"
+        }
+      }
+    ],
+    "zones": {}
+  },
+  "publishedAt": "2026-10-27T06:07:16.273Z"
+}

@@ -43,11 +43,17 @@ export function Media({
 
   if (image.url) {
     const isRemote = image.url.startsWith("http");
-    const render = (w: number) =>
-      isRemote ? `${image.url}${image.url!.includes("?") ? "&" : "?"}width=${w}` : `${image.url}-${w}.webp`;
-
-    srcSet = widths.map((w) => `${render(w)} ${w}w`).join(", ");
-    src = render(widths[widths.length - 1]);
+    const shopify = isRemote && image.url.includes("cdn.shopify.com");
+    if (shopify || (!isRemote && widths.length > 0)) {
+      const render = (w: number) =>
+        shopify
+          ? `${image.url}${image.url!.includes("?") ? "&" : "?"}width=${w}`
+          : `${image.url}-${w}.webp`;
+      srcSet = widths.map((w) => `${render(w)} ${w}w`).join(", ");
+      src = render(widths[widths.length - 1]);
+    } else {
+      src = image.url;
+    }
   }
 
   return (

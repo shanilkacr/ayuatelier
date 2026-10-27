@@ -1,0 +1,98 @@
+{
+  "draft": {
+    "root": {
+      "props": {
+        "title": "The House"
+      }
+    },
+    "content": [
+      {
+        "type": "PageHero",
+        "props": {
+          "id": "PageHero-seed-0",
+          "title": "The Home",
+          "imageAlt": "The House"
+        }
+      },
+      {
+        "type": "ImageText",
+        "props": {
+          "id": "ImageText-seed-1",
+          "title": "How it began",
+          "body": "AYU began with a simple wish: to make beautiful clothes slowly, close to where their cloth comes from, and to make only what someone actually wants. Laura Sardinha founded the label in the south of Sri Lanka, among the weavers, dyers and tailors whose work the collection is built on.\n\nNothing here is made in advance. Each piece is cut after you ask for it, by a small team working within reach of the studio. That means no overproduction, no end-of-season stock to discount, and no cloth cut for a garment nobody chose.",
+          "imageAlt": "How it began",
+          "imageSide": "left"
+        }
+      },
+      {
+        "type": "ImageText",
+        "props": {
+          "id": "ImageText-seed-2",
+          "title": "The makers",
+          "body": "We work with a handful of people, and we know all of them. Handloom cotton comes from weavers we visit; khadi is spun by hand; indigo is dyed in small batches nearby; linen and raw silk are finished in the studio. Weavers are paid before their cloth leaves the loom, because waiting on payment should not be their risk to carry.\n\nThese are old crafts, and they are under real pressure from volume manufacturing. Keeping the whole of the collection on the island, in the hands of people who have practised this for a long time, is the most useful thing we can do about that.",
+          "imageAlt": "The makers",
+          "imageSide": "right"
+        }
+      },
+      {
+        "type": "StatementCta",
+        "props": {
+          "id": "StatementCta-seed-3",
+          "body": "The least wasteful thing a label can do is not make what nobody asked for.",
+          "buttonLabel": "Commission a piece",
+          "buttonHref": "/pages/made-to-order"
+        }
+      }
+    ],
+    "zones": {}
+  },
+  "updatedAt": "2026-10-22T10:00:37.765Z",
+  "published": {
+    "root": {
+      "props": {
+        "title": "The House"
+      }
+    },
+    "content": [
+      {
+        "type": "PageHero",
+        "props": {
+          "id": "PageHero-seed-0",
+          "title": "The Home",
+          "imageAlt": "The House"
+        }
+      },
+      {
+        "type": "ImageText",
+        "props": {
+          "id": "ImageText-seed-1",
+          "title": "How it began",
+          "body": "AYU began with a simple wish: to make beautiful clothes slowly, close to where their cloth comes from, and to make only what someone actually wants. Laura Sardinha founded the label in the south of Sri Lanka, among the weavers, dyers and tailors whose work the collection is built on.\n\nNothing here is made in advance. Each piece is cut after you ask for it, by a small team working within reach of the studio. That means no overproduction, no end-of-season stock to discount, and no cloth cut for a garment nobody chose.",
+          "imageAlt": "How it began",
+          "imageSide": "left"
+        }
+      },
+      {
+        "type": "ImageText",
+        "props": {
+          "id": "ImageText-seed-2",
+          "title": "The makers",
+          "body": "We work with a handful of people, and we know all of them. Handloom cotton comes from weavers we visit; khadi is spun by hand; indigo is dyed in small batches nearby; linen and raw silk are finished in the studio. Weavers are paid before their cloth leaves the loom, because waiting on payment should not be their risk to carry.\n\nThese are old crafts, and they are under real pressure from volume manufacturing. Keeping the whole of the collection on the island, in the hands of people who have practised this for a long time, is the most useful thing we can do about that.",
+          "imageAlt": "The makers",
+          "imageSide": "right"
+        }
+      },
+      {
+        "type": "StatementCta",
+        "props": {
+          "id": "StatementCta-seed-3",
+          "body": "The least wasteful thing a label can do is not make what nobody asked for.",
+          "buttonLabel": "Commission a piece",
+          "buttonHref": "/pages/made-to-order"
+        }
+      }
+    ],
+    "zones": {}
+  },
+  "publishedAt": "2026-10-22T10:00:37.765Z"
+}

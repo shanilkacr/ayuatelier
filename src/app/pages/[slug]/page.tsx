@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCommerce } from "@/lib/commerce";
 import { listPuckPages, readPuckPage } from "@/puck/store";
-import { PuckPage } from "@/components/PuckPage";
+import { PuckServerRender } from "@/puck/PuckServerRender";
 import { Media } from "@/components/Media";
 import { PageHeading } from "@/components/PageHeading";
 import { editorialImage } from "@/content/products";
@@ -34,7 +34,7 @@ export default async function EditorialPage({ params }: Props) {
   if (!page) {
     const puck = await readPuckPage(slug);
     if (!puck) notFound();
-    return <PuckPage data={puck} />;
+    return <PuckServerRender data={puck} />;
   }
 
   const banner =

@@ -17,5 +17,6 @@ import { product } from "./product";
 import { collection } from "./collection";
 import { page } from "./page";
 import { siteSettings } from "./siteSettings";
+import { puckPage } from "./puckPage";
 
-export const schemaTypes = [product, collection, page, siteSettings];
+export const schemaTypes = [product, collection, page, siteSettings, puckPage];
