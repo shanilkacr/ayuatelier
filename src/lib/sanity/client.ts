@@ -4,8 +4,8 @@ let readClient: SanityClient | null = null;
 let writeClient: SanityClient | null = null;
 
 function projectId(): string {
-  const id = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-  if (!id) throw new Error("NEXT_PUBLIC_SANITY_PROJECT_ID is not set.");
+  const id = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID;
+  if (!id) throw new Error("SANITY_PROJECT_ID is not set.");
   return id;
 }
 
@@ -15,7 +15,7 @@ function dataset(): string {
 
 export function isSanityConfigured(): boolean {
   return Boolean(
-    process.env.NEXT_PUBLIC_SANITY_PROJECT_ID &&
+    (process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID) &&
       process.env.SANITY_API_READ_TOKEN &&
       process.env.SANITY_API_WRITE_TOKEN,
   );

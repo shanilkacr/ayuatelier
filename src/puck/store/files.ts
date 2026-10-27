@@ -57,7 +57,16 @@ export async function fileGetPage(
   return null;
 }
 
+function assertWritableStore(): void {
+  if (process.env.VERCEL) {
+    throw new Error(
+      "This host cannot save page files. Set SANITY_PROJECT_ID, SANITY_API_READ_TOKEN, and SANITY_API_WRITE_TOKEN on Vercel, then redeploy.",
+    );
+  }
+}
+
 export async function fileSaveDraft(pagePath: string, data: Data): Promise<void> {
+  assertWritableStore();
   if (!/^[\w/-]*$/.test(pagePath)) throw new Error("Invalid path.");
   const stored = (await readStored(pagePath)) ?? {};
   stored.draft = data;
@@ -67,6 +76,7 @@ export async function fileSaveDraft(pagePath: string, data: Data): Promise<void>
 }
 
 export async function filePublish(pagePath: string): Promise<void> {
+  assertWritableStore();
   const stored = (await readStored(pagePath)) ?? {};
   if (!stored.draft) throw new Error("No draft to publish.");
   stored.published = stored.draft;
@@ -77,6 +87,7 @@ export async function filePublish(pagePath: string): Promise<void> {
 }
 
 async function writeOrRemove(pagePath: string, stored: StoredPage): Promise<void> {
+  assertWritableStore();
   if (!stored.draft && !stored.published) {
     await fs.rm(filePath(pagePath), { force: true });
     return;

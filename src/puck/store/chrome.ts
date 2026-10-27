@@ -23,6 +23,11 @@ async function readFileStore(): Promise<StoredChrome | null> {
 }
 
 async function writeFileStore(stored: StoredChrome): Promise<void> {
+  if (process.env.VERCEL) {
+    throw new Error(
+      "This host cannot save page files. Set SANITY_PROJECT_ID, SANITY_API_READ_TOKEN, and SANITY_API_WRITE_TOKEN on Vercel, then redeploy.",
+    );
+  }
   await fs.mkdir(path.dirname(FILE), { recursive: true });
   await fs.writeFile(FILE, JSON.stringify(stored, null, 2), "utf8");
 }
