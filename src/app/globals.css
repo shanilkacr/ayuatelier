@@ -397,7 +397,7 @@ textarea.field { text-transform: none; letter-spacing: 0; font-size: var(--t-bod
     transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal-ready [data-reveal].is-in {
+.reveal-ready [data-reveal][data-in] {
   opacity: 1;
   transform: none;
 }

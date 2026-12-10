@@ -9,6 +9,11 @@ import { useEffect } from "react";
  *
  * The hidden state is scoped to `.reveal-ready`, which this component adds,
  * so if the script never runs the page simply renders as normal.
+ *
+ * A product page streams its body in after the route has already committed,
+ * so those nodes are not in the document when this effect first runs. Watching
+ * later insertions is what lets them reveal; otherwise they stay invisible
+ * until a full reload, when the markup is already present.
  */
 export function RevealOnScroll() {
   const pathname = usePathname();
@@ -27,18 +32,41 @@ export function RevealOnScroll() {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-in");
+          // A data attribute, not a class: React owns `className` and will
+          // strip a class we add the next time this tree renders.
+          entry.target.setAttribute("data-in", "");
           observer.unobserve(entry.target);
         }
       },
       { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
     );
 
-    document
-      .querySelectorAll("[data-reveal]:not(.is-in)")
-      .forEach((element) => observer.observe(element));
+    const watch = (element: Element) => {
+      if (!(element instanceof HTMLElement)) return;
+      if (!element.hasAttribute("data-reveal") || element.hasAttribute("data-in")) return;
+      observer.observe(element);
+    };
 
-    return () => observer.disconnect();
+    const watchTree = (node: Node) => {
+      if (!(node instanceof Element)) return;
+      if (node.hasAttribute("data-reveal")) watch(node);
+      node.querySelectorAll("[data-reveal]:not([data-in])").forEach(watch);
+    };
+
+    document.querySelectorAll("[data-reveal]:not([data-in])").forEach(watch);
+
+    const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) watchTree(node);
+      }
+    });
+
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, [pathname]);
 
   return null;
