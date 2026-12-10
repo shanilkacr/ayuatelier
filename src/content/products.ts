@@ -28,7 +28,7 @@ type Seed = {
 const seeds: Seed[] = [
   {
     handle: "mihiri-wrap-blouse",
-    title: "Mihiri Wrap Blouse",
+    title: "White Wrap Top",
     subtitle: "Cotton voile, full sleeve, tie waist",
     price: 290,
     description:
@@ -50,7 +50,7 @@ const seeds: Seed[] = [
   },
   {
     handle: "osu-linen-set",
-    title: "Osu Linen Set",
+    title: "Mocha Wrap Top",
     subtitle: "Washed linen, wrap top and short",
     price: 420,
     leadTime: "Made to order — 5 to 6 weeks",
@@ -84,7 +84,7 @@ const seeds: Seed[] = [
   },
   {
     handle: "pahana-tiered-dress",
-    title: "Pahana Tiered Dress",
+    title: "White Bandeau Top",
     subtitle: "Cotton gauze, strapless, above the knee",
     price: 310,
     description:
