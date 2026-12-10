@@ -37,8 +37,9 @@ export default async function ProductPage({ params }: Props) {
 
   const colourOption = product.options.find((o) => o.name === "Colour");
   const sizeValues = product.options.find((o) => o.name === "Size")?.values ?? [];
-  const sizeCopy =
-    sizeValues.length === 1 ? sizeValues[0] : "XS — XL, or made to your measurements";
+  const sizeCopy = sizeValues.includes("Made to measure")
+    ? "XS — XL, or made to your measurements"
+    : sizeValues.join(" or ");
 
   const jsonLd = {
     "@context": "https://schema.org",
