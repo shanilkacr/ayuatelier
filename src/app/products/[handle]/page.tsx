@@ -36,6 +36,10 @@ export default async function ProductPage({ params }: Props) {
   const related = all.filter((p) => p.handle !== product.handle).slice(0, 4);
 
   const colourOption = product.options.find((o) => o.name === "Colour");
+  const sizeValues = product.options.find((o) => o.name === "Size")?.values ?? [];
+  const sizeCopy = sizeValues.includes("Made to measure")
+    ? "XS — XL, or made to your measurements"
+    : sizeValues.join(" or ");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -105,7 +109,7 @@ export default async function ProductPage({ params }: Props) {
 
           <div className="mt-10">
             <p className="label label-mute">Sizes</p>
-            <p className="label mt-3">XS — XL, or made to your measurements</p>
+            <p className="label mt-3">{sizeCopy}</p>
           </div>
 
           <CommissionPanel product={product} products={all} />

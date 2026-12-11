@@ -43,6 +43,10 @@
       "020.jpg",
       "023.jpg",
       "045.jpg"
+    ],
+    "mocha-travel-pouch": [
+      "source-images/mocha-travel-pouch/1.webp",
+      "source-images/mocha-travel-pouch/2.webp"
     ]
   },
   "editorial": {
@@ -50,7 +54,7 @@
     "hero-right": "008.jpg",
     "brand-one": "source-images/instagram/ig-3.jpg",
     "brand-two": "source-images/instagram/ig-4.jpg",
-    "brand-three": "source-images/instagram/ig-1.jpg",
+    "brand-three": "source-images/brand/made-to-be-kept-cropped.jpg",
     "collection-dresses": "045.jpg",
     "collection-separates": "033.jpg",
     "collection-sets": "032.jpg",

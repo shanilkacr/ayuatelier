@@ -265,6 +265,24 @@
         ],
         "aspect": 0.6667
       }
+    ],
+    "mocha-travel-pouch": [
+      {
+        "base": "/images/products/mocha-travel-pouch-1",
+        "widths": [
+          480,
+          960
+        ],
+        "aspect": 0.8029
+      },
+      {
+        "base": "/images/products/mocha-travel-pouch-2",
+        "widths": [
+          480,
+          960
+        ],
+        "aspect": 0.8089
+      }
     ]
   },
   "editorial": {
@@ -306,10 +324,9 @@
       "base": "/images/editorial/brand-three",
       "widths": [
         480,
-        960,
-        1600
+        960
       ],
-      "aspect": 0.7507
+      "aspect": 1.1253
     },
     "collection-dresses": {
       "base": "/images/editorial/collection-dresses",
