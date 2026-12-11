@@ -15,6 +15,7 @@ export const site = {
     { label: "Wardrobe", href: "/collections/all" },
     { label: "Collections", href: "/collections" },
     { label: "Made to Order", href: "/pages/made-to-order" },
+    { label: "Rituals", href: "/pages/rituals" },
   ],
   footer: {
     primary: [
