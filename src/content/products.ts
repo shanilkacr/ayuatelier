@@ -18,8 +18,8 @@ type Seed = {
   subtitle: string;
   price: number;
   priceOnRequest?: boolean;
-  /** Sizes offered, when not the standard XS–XL. */
-  sizes?: string[];
+  /** One-size pieces take a single "One size" option instead of XS–XL. */
+  oneSize?: boolean;
   leadTime?: string;
   description: string;
   materials: string[];
@@ -32,7 +32,6 @@ const seeds: Seed[] = [
     handle: "mihiri-wrap-blouse",
     title: "White Wrap Top",
     subtitle: "Cotton voile, full sleeve, tie waist",
-    sizes: ["S/M", "M/L"],
     price: 290,
     description:
       "A wrap blouse in a fine cotton voile, cut with a deep V and a full sleeve gathered at the cuff. It ties at the waist and can be worn loose or drawn in. The cloth is woven on the island, light enough for the heat of the day, and holds its shape through a wash.",
@@ -55,7 +54,6 @@ const seeds: Seed[] = [
     handle: "osu-linen-set",
     title: "Mocha Wrap Top",
     subtitle: "Washed linen, wrap top and short",
-    sizes: ["S/M", "M/L"],
     price: 420,
     leadTime: "Made to order — 5 to 6 weeks",
     description:
@@ -68,7 +66,6 @@ const seeds: Seed[] = [
     handle: "thala-bandeau",
     title: "Thala Bandeau",
     subtitle: "Raw silk, back ties, gathered",
-    sizes: ["One size"],
     price: 260,
     description:
       "A straight bandeau in raw silk, gathered at the bust and closed with two long ties that fall down the back. The silk is woven undyed, and each length takes the light a little differently.",
@@ -91,7 +88,6 @@ const seeds: Seed[] = [
     handle: "pahana-tiered-dress",
     title: "White Bandeau Top",
     subtitle: "Cotton gauze, strapless, above the knee",
-    sizes: ["One size"],
     price: 310,
     description:
       "A short strapless dress in cotton gauze, built from three soft tiers so it falls away from the body. Smocked through the bust and nowhere else. The piece we expect to see worn most, and worn until it is soft.",
@@ -118,7 +114,7 @@ const seeds: Seed[] = [
     // Draft copy and no price yet: the studio to confirm. Shown as "Price on request".
     price: 0,
     priceOnRequest: true,
-    sizes: ["One size"],
+    oneSize: true,
     description:
       "A zipped travel pouch in a textured cotton, with a wide mouth that opens flat so everything inside is in reach. Made for the small things that travel with you, and finished with a woven AYU label.",
     materials: ["Textured cotton", "Metal zip", "Woven AYU label"],
@@ -161,7 +157,7 @@ function toProduct(seed: Seed, index: number): Product {
   const leadTime = seed.leadTime ?? "Made to order — 4 to 5 weeks";
   const images = imagesFor(seed.handle, seed.title);
 
-  const sizes = seed.sizes ?? SIZES;
+  const sizes = seed.oneSize ? ["One size"] : SIZES;
   const variants = seed.colourways.flatMap((colour) =>
     sizes.map((size) => ({
       id: `${seed.handle}:${colour}:${size}`.toLowerCase().replace(/\s+/g, "-"),
@@ -192,7 +188,7 @@ function toProduct(seed: Seed, index: number): Product {
     images,
     options: [
       { name: "Colour", values: seed.colourways },
-      { name: "Size", values: seed.sizes ?? [...SIZES, "Made to measure"] },
+      { name: "Size", values: seed.oneSize ? sizes : [...SIZES, "Made to measure"] },
     ],
     variants,
     details: [
