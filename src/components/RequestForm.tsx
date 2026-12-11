@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Product } from "@/lib/commerce/types";
+import { BASKET_PIECES } from "@/content/basket";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -21,15 +22,17 @@ export function RequestForm({
   products: Product[];
   initialHandle?: string;
 }) {
-  const [handle, setHandle] = useState(
-    products.some((p) => p.handle === initialHandle)
-      ? (initialHandle as string)
-      : products[0]?.handle ?? "",
+  const [piece, setPiece] = useState(
+    BASKET_PIECES.find((p) => p.handle && p.handle === initialHandle)?.label ??
+      BASKET_PIECES[0].label,
   );
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
 
-  const product = products.find((p) => p.handle === handle);
+  const basketPiece = BASKET_PIECES.find((p) => p.label === piece) ?? BASKET_PIECES[0];
+  const product = basketPiece.handle
+    ? products.find((p) => p.handle === basketPiece.handle)
+    : undefined;
   const colourOption = product?.options.find((o) => o.name === "Colour");
   const sizeOption = product?.options.find((o) => o.name === "Size");
 
@@ -74,13 +77,13 @@ export function RequestForm({
         <select
           name="piece"
           className="field"
-          value={handle}
-          onChange={(e) => setHandle(e.target.value)}
+          value={piece}
+          onChange={(e) => setPiece(e.target.value)}
           required
         >
-          {products.map((p) => (
-            <option key={p.handle} value={p.handle}>
-              {p.title}
+          {BASKET_PIECES.map((p) => (
+            <option key={p.label} value={p.label}>
+              {p.label}
             </option>
           ))}
         </select>

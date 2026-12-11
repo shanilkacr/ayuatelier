@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCommerce } from "@/lib/commerce";
+import { BASKET_PIECES } from "@/content/basket";
 
 
 type Payload = Record<string, string>;
@@ -38,14 +39,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "That email address looks wrong." }, { status: 422 });
   }
 
-  const product = await getCommerce().getProduct(body.piece);
-  if (!product) {
+  const basketPiece = BASKET_PIECES.find((p) => p.label === body.piece);
+  if (!basketPiece) {
     return NextResponse.json({ error: "Unknown piece." }, { status: 422 });
   }
+  const product = basketPiece.handle ? await getCommerce().getProduct(basketPiece.handle) : null;
 
   const submission = {
     receivedAt: new Date().toISOString(),
-    piece: { handle: product.handle, title: product.title, leadTime: product.leadTime },
+    piece: {
+      handle: basketPiece.handle ?? null,
+      title: basketPiece.label,
+      leadTime: product?.leadTime ?? null,
+    },
     colourway: body.colourway ?? null,
     size: body.size,
     customer: {
