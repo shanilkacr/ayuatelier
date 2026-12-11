@@ -426,6 +426,23 @@
         1600
       ],
       "aspect": 0.6667
+    },
+    "rituals-1": {
+      "base": "/images/editorial/rituals-1",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.5004
+    },
+    "rituals-2": {
+      "base": "/images/editorial/rituals-2",
+      "widths": [
+        480,
+        960
+      ],
+      "aspect": 0.8089
     }
   }
 }
