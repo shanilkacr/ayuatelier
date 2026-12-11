@@ -324,10 +324,9 @@
       "base": "/images/editorial/brand-three",
       "widths": [
         480,
-        960,
-        1600
+        960
       ],
-      "aspect": 1.5004
+      "aspect": 1.1253
     },
     "collection-dresses": {
       "base": "/images/editorial/collection-dresses",
