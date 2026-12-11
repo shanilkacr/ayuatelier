@@ -18,8 +18,6 @@ type Seed = {
   subtitle: string;
   price: number;
   priceOnRequest?: boolean;
-  /** One-size pieces take a single "One size" option instead of XS–XL. */
-  oneSize?: boolean;
   leadTime?: string;
   description: string;
   materials: string[];
@@ -107,20 +105,6 @@ const seeds: Seed[] = [
     colourways: ["Undyed white", "Bone"],
     collections: ["dresses", "cotton"],
   },
-  {
-    handle: "mocha-travel-pouch",
-    title: "Mocha Travel Pouch",
-    subtitle: "Textured cotton, zipped, travel size",
-    // Draft copy and no price yet: the studio to confirm. Shown as "Price on request".
-    price: 0,
-    priceOnRequest: true,
-    oneSize: true,
-    description:
-      "A zipped travel pouch in a textured cotton, with a wide mouth that opens flat so everything inside is in reach. Made for the small things that travel with you, and finished with a woven AYU label.",
-    materials: ["Textured cotton", "Metal zip", "Woven AYU label"],
-    colourways: ["Mocha"],
-    collections: [],
-  },
 ];
 
 const DEFAULT_DETAILS = [
@@ -157,9 +141,8 @@ function toProduct(seed: Seed, index: number): Product {
   const leadTime = seed.leadTime ?? "Made to order — 4 to 5 weeks";
   const images = imagesFor(seed.handle, seed.title);
 
-  const sizes = seed.oneSize ? ["One size"] : SIZES;
   const variants = seed.colourways.flatMap((colour) =>
-    sizes.map((size) => ({
+    SIZES.map((size) => ({
       id: `${seed.handle}:${colour}:${size}`.toLowerCase().replace(/\s+/g, "-"),
       title: `${colour} / ${size}`,
       availableForSale: true,
@@ -188,7 +171,7 @@ function toProduct(seed: Seed, index: number): Product {
     images,
     options: [
       { name: "Colour", values: seed.colourways },
-      { name: "Size", values: seed.oneSize ? sizes : [...SIZES, "Made to measure"] },
+      { name: "Size", values: [...SIZES, "Made to measure"] },
     ],
     variants,
     details: [
